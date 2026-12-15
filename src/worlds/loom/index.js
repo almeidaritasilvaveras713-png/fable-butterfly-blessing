@@ -29,12 +29,14 @@ export const meta = {
   duration: 88,
   scroll: 7800,
   hint: 'Point at something',
-  captions: [
-    { from: 0.035, to: 0.15, text: 'Before I had wings, I had thread.' },
-    { from: 0.37, to: 0.5, text: 'Whatever I turn to pulls tight. The rest lets go.' },
-    { from: 0.63, to: 0.735, text: 'Every strand I laid goes back to one place.' },
-    { from: 0.85, to: 0.955, text: 'I hung everything I was from a single point.' },
-  ],
+
+captions: [
+    { from: 0.035, to: 0.15, text: '你还没火的时候，你只有一个人、一根线。' },
+    { from: 0.37, to: 0.5, text: '你把心放在哪里，哪里就变得扎实。' },
+    { from: 0.63, to: 0.735, text: '你做的每一件小事，都在往同一个方向攒。' },
+    { from: 0.85, to: 0.955, text: '你把全部的自己，都押在了这条路上。' },
+],
+
 };
 
 const _v = new THREE.Vector3();

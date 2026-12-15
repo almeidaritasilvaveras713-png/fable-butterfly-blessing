@@ -33,12 +33,14 @@ export const meta = {
   duration: 128,
   scroll: 12000,
   hint: 'Pass a hand through the dust',
-  captions: [
-    { from: 0.105, to: 0.185, text: 'I keep no pictures of the garden. I keep what each thing is for.' },
-    { from: 0.3, to: 0.375, text: 'The flower has marks on it that only eyes like mine can see.' },
-    { from: 0.685, to: 0.755, text: 'The flat part is the glass. I know it from edge to edge.' },
-    { from: 0.835, to: 0.915, text: 'One light in here is cold. I have never been near it.' },
+  
+captions: [
+    { from: 0.105, to: 0.185, text: '我不记你每场的数据，只记你每次有多拼。' },
+    { from: 0.3, to: 0.375, text: '你的闪光点，别人没发现，我早就看到了。' },
+    { from: 0.685, to: 0.755, text: '屏幕就在这儿，但我从没觉得它是距离。' },
+    { from: 0.835, to: 0.915, text: '屏幕那头的光，是你给的，我想一直追着。' },
   ],
+
 };
 
 const _fwd = new THREE.Vector3();

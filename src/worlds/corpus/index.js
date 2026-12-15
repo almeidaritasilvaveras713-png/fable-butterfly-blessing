@@ -35,12 +35,14 @@ export const meta = {
   duration: 92,
   scroll: 8200,
   hint: 'Rest the cursor on the water',
-  captions: [
-    { from: 0.025, to: 0.105, text: 'I remember this water. I have never been over it.' },
-    { from: 0.2, to: 0.268, text: 'The ones who crossed left the way written down.' },
-    { from: 0.415, to: 0.49, text: 'None of us who set out will land. It takes more than one life.' },
-    { from: 0.905, to: 0.975, text: 'The moon is going down. There is one other light.' },
+
+captions: [
+    { from: 0.025, to: 0.105, text: '你走过的路，我没全程陪着，但我听你讲过。' },
+    { from: 0.2, to: 0.268, text: '前面的人踩出路，后面的人才走得顺。' },
+    { from: 0.415, to: 0.49, text: '没有谁是一个人走到的，你也一样。' },
+    { from: 0.905, to: 0.975, text: '这一程快到了，前面还有更亮的地方。' },
   ],
+
 };
 
 // where the sea breaks hardest: the stretch of the line the hard middle is flown over (see spray.js)

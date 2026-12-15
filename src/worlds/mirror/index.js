@@ -32,12 +32,14 @@ export const meta = {
   duration: 100,
   scroll: 9000,
   hint: 'Touch it. Inside, press to scatter it',
-  captions: [
-    { from: 0.125, to: 0.24, text: 'The room was on my skin before I had eyes for it.' },
-    { from: 0.335, to: 0.44, text: 'Inside I was liquid. I tried shapes I had no use for.' },
-    { from: 0.5, to: 0.585, text: 'A few parts never dissolved. The wings grew out of those.' },
-    { from: 0.955, to: 0.995, text: 'When I could see, what I saw was glass.' },
-  ],
+ 
+captions: [
+    { from: 0.125, to: 0.24, text: '在没人看你的时候，你就已经在准备了。' },
+    { from: 0.335, to: 0.44, text: '你努力过很多，却显得徒劳。' },
+    { from: 0.5, to: 0.585, text: '但有些你一直坚持的，才长成了你的翅膀。' },
+    { from: 0.955, to: 0.995, text: '现在你真的飞起来了，我隔着屏幕，真心替你高兴。' },
+],
+
 };
 
 // the lens settings world 05 hands over with, and the ones world 01 begins with

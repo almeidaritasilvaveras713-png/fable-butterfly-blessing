@@ -37,12 +37,14 @@ export const meta = {
   duration: 84,
   scroll: 8000,
   hint: 'Point it at glass',
-  captions: [
-    { from: 0.02, to: 0.085, text: 'Everything I know about leaves, I learned through glass.' },
-    { from: 0.196, to: 0.25, text: 'There is a shape on the wall. It moves when I move.' },
-    { from: 0.492, to: 0.546, text: 'One of them rests where I rest. I can count its legs.' },
-    { from: 0.9, to: 0.95, text: 'Now I can see all of it. I am still inside.' },
+ 
+captions: [
+    { from: 0.02, to: 0.085, text: '你的世界有多大，我是隔着屏幕一点点看到的。' },
+    { from: 0.196, to: 0.25, text: '你一动，我就跟着看，像影子跟着你。' },
+    { from: 0.492, to: 0.546, text: '你的直播间里，有个人会默默陪伴，那是我。' },
+    { from: 0.9, to: 0.95, text: '我看得越来越清楚，你值得更大的舞台。' },
   ],
+
   // Played (docs/PLAY.md, section 5). Hold to fly; three times the journey waits for the animal to do what it would
   // do there: move, and see its shadow move; beat against the glass until the fog gives; keep still, and be joined.
   play: {

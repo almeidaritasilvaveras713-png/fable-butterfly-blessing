@@ -37,12 +37,14 @@ export const meta = {
   duration: 96,
   scroll: 8600,
   hint: 'Point at the ground',
-  captions: [
-    { from: 0.04, to: 0.12, text: 'I do not choose where to go. I feel which side is better and lean that way.' },
-    { from: 0.365, to: 0.435, text: 'The brightest thing is up. I keep it on my back. That has always kept me level.' },
-    { from: 0.585, to: 0.655, text: 'I am doing everything right.' },
-    { from: 0.8, to: 0.87, text: 'It was not the sun.' },
-  ],
+  
+captions: [
+    { from: 0.04, to: 0.12, text: '我没规划过什么，只是想往你那边靠。' },
+    { from: 0.365, to: 0.435, text: '你越亮，我越想站在你后面撑着你。' },
+    { from: 0.585, to: 0.655, text: '我觉得我做的都是对的。' },
+    { from: 0.8, to: 0.87, text: '因为你值得，不是因为别的。' },
+],
+
 };
 
 const LAMP_COL = [1.0, 0.5, 0.17];
