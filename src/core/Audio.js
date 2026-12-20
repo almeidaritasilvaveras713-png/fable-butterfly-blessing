@@ -3,6 +3,11 @@
 
 export const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
+// Background music: one track for the whole piece. It belongs to the engine, not to any world, so loading, unloading
+// and switching worlds (or scrolling, or the animation) never touches it. Put the file at public/audio/background.mp3.
+const BGM_URL = `${import.meta.env?.BASE_URL ?? '/'}audio/background.mp3`;
+const BGM_VOLUME = 0.45; // 0..1 (iOS ignores this: there the device volume rules)
+
 function makeImpulse(ctx, seconds = 5.5, decay = 2.4) {
   const rate = ctx.sampleRate;
   const len = Math.floor(rate * seconds);
@@ -271,16 +276,26 @@ export class AudioEngine {
     this.enabled = false;
     this._noise = {};
     this._carrier = null;
+    this._bgm = null; // the background music element (created on the first 'sound on')
+    this._bgmFadeId = 0;
     // iOS parks the context ('interrupted') on lock, app switch or a call; the next touch brings it back
     const wake = () => this.enabled && this.ctx && this.ctx.state !== 'running' && this._wake();
     window.addEventListener('pointerdown', wake, true);
     window.addEventListener('touchend', wake, true);
+    // the music picks up again from where it stopped (never from the start) on the next touch, if it was parked
+    const wakeMusic = () => this.enabled && this._bgm && this._bgm.paused && !document.hidden && this._bgmPlay();
+    window.addEventListener('pointerdown', wakeMusic, true);
+    window.addEventListener('touchend', wakeMusic, true);
     document.addEventListener('visibilitychange', () => {
       if (!this.ctx) return;
       if (document.hidden) {
         this._carrier?.pause();
+        this._bgm?.pause(); // a hidden page is quiet; coming back resumes at the same place
         this.ctx.suspend().catch(() => {});
-      } else if (this.enabled) this._wake();
+      } else if (this.enabled) {
+        this._wake();
+        this._bgmPlay();
+      }
     });
   }
 
@@ -310,6 +325,7 @@ export class AudioEngine {
   /** Resume inside a gesture, and push one silent sample through (older iOS only opens output after a start()). */
   _wake() {
     const ctx = this.ctx;
+    this._bgmPlay();
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     this._playbackSession();
     try {
@@ -348,6 +364,45 @@ export class AudioEngine {
     return true;
   }
 
+  /** The one background track: created once, looped by the element itself, never reset. */
+  _bgmEl() {
+    if (!this._bgm) {
+      const el = (this._bgm = new Audio(BGM_URL));
+      el.loop = true; // at the end it simply starts again, with no code involved
+      el.preload = 'auto';
+      el.volume = 0;
+      el.setAttribute('playsinline', '');
+      el.addEventListener('error', () => console.warn('[audio] background music could not be loaded:', BGM_URL));
+    }
+    return this._bgm;
+  }
+
+  /** Start or continue the music (call from a user gesture the first time). Never touches currentTime. */
+  _bgmPlay() {
+    if (!this.enabled || !this.ctx) return;
+    const el = this._bgmEl();
+    const p = el.play();
+    if (p && p.catch) p.catch(() => {}); // blocked until the next gesture: wakeMusic tries again
+    this._bgmFade(BGM_VOLUME, 1500);
+  }
+
+  _bgmFade(to, ms) {
+    clearInterval(this._bgmFadeId);
+    const el = this._bgm;
+    if (!el) return;
+    const from = el.volume, t0 = performance.now();
+    this._bgmFadeId = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      try {
+        el.volume = from + (to - from) * k;
+      } catch {}
+      if (k >= 1) {
+        clearInterval(this._bgmFadeId);
+        if (to === 0) el.pause();
+      }
+    }, 30);
+  }
+
   noiseBuffer(color = 'pink') {
     if (!this._noise[color]) this._noise[color] = makeNoise(this.ctx, 6, color);
     return this._noise[color];
@@ -355,6 +410,8 @@ export class AudioEngine {
 
   setEnabled(on) {
     this.enabled = !!on;
+    if (on) this._bgmPlay();
+    else if (this._bgm) this._bgmFade(0, 600); // fades out and pauses: turning sound back on continues, it does not restart
     if (!this.ctx) return;
     clearTimeout(this._sleep);
     if (on && this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
@@ -378,3 +435,4 @@ export class AudioEngine {
     return this.ctx ? new Bus(this) : null;
   }
 }
+ 
